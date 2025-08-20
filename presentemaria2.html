@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz de Aniversário</title>
+  <style>
+    :root {
+      --pink: #FFB6C1;
+      --light-pink: #FFCCCC;
+      --font-color: #333;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--light-pink);
+      color: var(--font-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      text-align: center;
+    }
+    .container {
+      background-color: var(--pink);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      width: 340px;
+      position: relative;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    button {
+      background-color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: var(--pink);
+    }
+    #buttons-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    input[type="text"] {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      font-size: 16px;
+      width: 80%;
+      box-sizing: border-box;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quiz de Aniversário 🎉</h1>
+    <div id="question-container"></div>
+    <div id="buttons-container"></div>
+  </div>
+  <script>
+    const questions = [
+      {
+          question: "Olá, insira seu nome:",
+          type: "input"
+      },
+      {
+          question: "Estava esperando por você, {nome}!",
+          type: "button",
+          options: ["Next"]
+      },
+      {
+          question: "{nome}, hoje é um dia muito especial. Você sabe o motivo?",
+          type: "button",
+          options: ["Sim", "Não"]
+      },
+      {
+          question: "É seu aniversário! Parabéns, {nome}!",
+          type: "button",
+          options: ["Next"]
+      },
+      {
+          question: "Hoje você está completando 18 anos! Isso é tão legal.",
+          type: "button",
+          options: ["Next"]
+      },
+      {
+          question: "Eu te amo, você me ama?",
+          type: "button",
+          options: ["Sim", "Claro"]
+      },
+      {
+          question: "Muito bem! Você gostaria de receber seu presente?",
+          type: "button",
+          options: ["Sim", "Não"]
+      },
+      {
+          question: "Só mais uma pergunta! Você me ama, né?",
+          type: "button",
+          options: ["Sim", "Claro"]
+      },
+      {
+          question: "Resposta correta!",
+          type: "button",
+          options: ["Next"]
+      },
+      {
+          question: "Parabéns! Você recebeu 100 reais!",
+          type: "button",
+          options: ["Ok"]
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let nome = "";
+
+    function showQuestion() {
+      const questionContainer = document.getElementById('question-container');
+      const buttonsContainer = document.getElementById('buttons-container');
+
+      questionContainer.innerHTML = '';
+      buttonsContainer.innerHTML = '';
+
+      if (currentQuestionIndex < questions.length) {
+        const currentQuestion = questions[currentQuestionIndex];
+        const textoPergunta = currentQuestion.question.replace(/\{nome\}/g, nome);
+        const questionElement = document.createElement('h2');
+        questionElement.textContent = textoPergunta;
+        questionContainer.appendChild(questionElement);
+
+        if (currentQuestion.type === "input") {
+          const input = document.createElement('input');
+          input.type = "text";
+          input.placeholder = "Seu nome aqui";
+          buttonsContainer.appendChild(input);
+
+          const button = document.createElement('button');
+          button.textContent = "Enviar";
+          button.onclick = () => {
+            nome = input.value.trim() || "Convidado";
+            currentQuestionIndex++;
+            showQuestion();
+          };
+          buttonsContainer.appendChild(button);
+        } else if (currentQuestion.type === "button") {
+          currentQuestion.options.forEach(option => {
+            const button = document.createElement('button');
+            button.textContent = option;
+            button.onclick = () => {
+              currentQuestionIndex++;
+              showQuestion();
+            };
+            buttonsContainer.appendChild(button);
+          });
+        }
+      } else {
+        questionContainer.innerHTML = `<h2>Fim do quiz, ${nome}! Feliz aniversário! 🎉</h2>`;
+        const restartBtn = document.createElement('button');
+        restartBtn.textContent = "Recomeçar";
+        restartBtn.onclick = () => {
+          currentQuestionIndex = 0;
+          nome = "";
+          showQuestion();
+        };
+        buttonsContainer.appendChild(restartBtn);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', showQuestion);
+  </script>
+</body>
+</html>
+  <script src="../Downloads/java.javascript"></script>
+</body>
+</html>
